@@ -12,7 +12,7 @@ module rx_wrapper (
   parameter [1:0] PAYLOAD = 2'b01;
   parameter [1:0] ERR_SKIP = 2'b10;
   
-  parameter [10:0] HDR_PATTERN = 11'h7EB;
+  parameter [14:0] HDR_CODEWORD = 15'h7EBE;
   
   logic[1:0] cs;
   logic[1:0] ns;
@@ -33,8 +33,7 @@ module rx_wrapper (
   );
   
   assign link_active = |rx_link_in;
-  assign hdr_match = (rx_link_in[14:4] == HDR_PATTERN);
-  assign hdr_valid = hdr_match && !word_err;
+  assign hdr_valid   = (rx_link_in == HDR_CODEWORD);
   
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
