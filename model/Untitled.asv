@@ -1,0 +1,34 @@
+pairs = nchoosek(1:15, 2); %returns all possible pairs combinations
+two = zeros(105, 15);
+for k = 1:105, two(k, pairs(k,:)) = 1; end %fills the array  with error masks
+errs = [eye(15); two]; %1 bit errors then 2 bit errors
+
+hm = [zeros(20,15); errs; zeros(120,15)];
+pm = [zeros(20,15); zeros(120,15); errs];
+N = sdize(
+
+
+function cw = tx_encode(d)
+    msg = dec2bin(d, 11) - '0'; %turn input to binary bits, - '0' to turn it into a double instead of char array
+    c = encode(msg, 15, 11, 'hamming/binary');
+    % encode func puts parity bits at the beginning, so we need to re order
+    cw = c(:, [5:15 1:4]); % {data, parity bits}
+end
+
+function err = word_err(rx)
+    H = hammgen(4);
+    H = (:, [5:15 1:4]); %reorder again
+    err = any(mod(double(rx) * H', 2), 2); % compute syndrome matrix, then check if there are any non zero rows
+end
+
+function [v, e] = rx_packet(hdr, pay)
+    HDR = dec2bin(hex2dec('7EBE'), 15) -'0';
+    v = [0 0]; e = [0 0]; %[ header paylod]
+    e(1) = word_err(hdr);
+    v(1) = isequal(double(hdr), HDR);
+    if v(1) %set payload after good header
+        e(2) = word_err(pay);
+        v(2) = ~e(2);
+    end
+end
+

@@ -1,0 +1,253 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_tx/DUT/TX/TX_PARITY_GEN
+=== Design Unit: work.tx_parity_gen
+=================================================================================
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     28        28         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_tx/DUT/TX/TX_PARITY_GEN --
+
+  File ../RTL/tx_parity_gen.sv
+-----------Focused Expression View (Bimodal)------------
+Line       6 Item    1  ((dil_gen[0] ^ (dil_gen[1] ^ dil_gen[2])) ^ ((dil_gen[4] ^ dil_gen[6]) ^ (dil_gen[7] ^ dil_gen[10])))
+Expression totals: 7 of 7 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       7 Item    1  ((dil_gen[2] ^ (dil_gen[3] ^ dil_gen[4])) ^ ((dil_gen[5] ^ dil_gen[7]) ^ (dil_gen[9] ^ dil_gen[10])))
+Expression totals: 7 of 7 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       8 Item    1  ((dil_gen[1] ^ (dil_gen[2] ^ dil_gen[3])) ^ ((dil_gen[4] ^ dil_gen[6]) ^ (dil_gen[8] ^ dil_gen[9])))
+Expression totals: 7 of 7 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       9 Item    1  ((dil_gen[0] ^ (dil_gen[1] ^ dil_gen[2])) ^ ((dil_gen[3] ^ dil_gen[5]) ^ (dil_gen[7] ^ dil_gen[8])))
+Expression totals: 7 of 7 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       4         4         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_tx/DUT/TX/TX_PARITY_GEN --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/tx_parity_gen.sv
+    6               1                         30     
+    7               1                         30     
+    8               1                         30     
+    9               1                         30     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          8         8         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_tx/DUT/TX/TX_PARITY_GEN --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =          4 
+Toggled Node Count   =          4 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (8 of 8 bins)
+
+=================================================================================
+=== Instance: /tb_tx/DUT/TX
+=== Design Unit: work.tx_wrapper
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        18        18         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_tx/DUT/TX
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/tx_wrapper.sv
+------------------------------------IF Branch------------------------------------
+    34                                        51     Count coming in to IF
+    34              1                          6     
+    37              1                         45     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    43                                        51     Count coming in to IF
+    43              1                          6     
+    46              1                         45     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                        45     Count coming in to IF
+    47              1                         15     
+                                              30     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    54                                        77     Count coming in to CASE
+    55              1                         32     
+    56              1                         29     
+    57              1                         14     
+    58              1                          2     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    55                                        32     Count coming in to IF
+    55              2                         16     
+    55              3                         16     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    57                                        14     Count coming in to IF
+    57              2                          1     
+    57              3                         13     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    63                                        73     Count coming in to CASE
+    64              1                         29     
+    70              1                         15     
+    76              1                         27     
+    82              1                          2     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       1         1         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_tx/DUT/TX --
+
+  File ../RTL/tx_wrapper.sv
+----------------Focused Condition View-------------------
+Line       47 Item    1  (ns == 1)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       3         3         0   100.00%
+    FSM Transitions                  5         4         1    80.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /tb_tx/DUT/TX --
+
+FSM_ID: cs
+    Current State Object : cs
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  55                IDLE                   0
+  56                 HDR                   1
+  57             PAYLOAD                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                  22          
+                     HDR                  15          
+                 PAYLOAD                  14          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  55                   0                  15          IDLE -> HDR                   
+  56                   1                  14          HDR -> PAYLOAD                
+  35                   2                   1          HDR -> IDLE                   
+  57                   3                  14          PAYLOAD -> IDLE               
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  57                   4          PAYLOAD -> HDR      
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   3         3         0   100.00%
+        FSM Transitions              5         4         1    80.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      29        29         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_tx/DUT/TX --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/tx_wrapper.sv
+    26              1                         59     
+    33              1                         51     
+    35              1                          6     
+    38              1                         45     
+    42              1                         51     
+    44              1                          6     
+    48              1                         15     
+    53              1                         77     
+    55              1                         32     
+    56              1                         29     
+    57              1                         14     
+    58              1                          2     
+    62              1                         73     
+    65              1                         29     
+    66              1                         29     
+    67              1                         29     
+    68              1                         29     
+    71              1                         15     
+    72              1                         15     
+    73              1                         15     
+    74              1                         15     
+    77              1                         27     
+    78              1                         27     
+    79              1                         27     
+    80              1                         27     
+    83              1                          2     
+    84              1                          2     
+    85              1                          2     
+    86              1                          2     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        122       122         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_tx/DUT/TX --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         61 
+Toggled Node Count   =         61 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (122 of 122 bins)
+
+
+Total Coverage By Instance (filtered view): 97.14%
+
