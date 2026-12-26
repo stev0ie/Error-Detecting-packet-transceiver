@@ -1,0 +1,242 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_rx/DUT/RX/RX_ERR_DET
+=== Design Unit: work.rx_err_det
+=================================================================================
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     32        32         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_rx/DUT/RX/RX_ERR_DET --
+
+  File ../RTL/rx_err_det.sv
+-----------Focused Expression View (Bimodal)------------
+Line       8 Item    1  (((rx_link_in[4] ^ rx_link_in[5]) ^ (rx_link_in[6] ^ rx_link_in[8])) ^ ((rx_link_in[11] ^ rx_link_in[14]) ^ (rx_link_in[10] ^ rx_link_in[3])))
+Expression totals: 8 of 8 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       9 Item    1  (((rx_link_in[7] ^ rx_link_in[8]) ^ (rx_link_in[6] ^ rx_link_in[9])) ^ ((rx_link_in[11] ^ rx_link_in[14]) ^ (rx_link_in[13] ^ rx_link_in[2])))
+Expression totals: 8 of 8 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       10 Item    1  (((rx_link_in[7] ^ rx_link_in[8]) ^ (rx_link_in[5] ^ rx_link_in[6])) ^ ((rx_link_in[10] ^ rx_link_in[12]) ^ (rx_link_in[13] ^ rx_link_in[1])))
+Expression totals: 8 of 8 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       11 Item    1  (((rx_link_in[4] ^ rx_link_in[5]) ^ (rx_link_in[6] ^ rx_link_in[7])) ^ ((rx_link_in[9] ^ rx_link_in[11]) ^ (rx_link_in[12] ^ rx_link_in[0])))
+Expression totals: 8 of 8 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       4         4         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_rx/DUT/RX/RX_ERR_DET --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/rx_err_det.sv
+    8               1                        731     
+    9               1                        732     
+    10              1                        730     
+    11              1                        732     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         10        10         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_rx/DUT/RX/RX_ERR_DET --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =          5 
+Toggled Node Count   =          5 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (10 of 10 bins)
+
+=================================================================================
+=== Instance: /tb_rx/DUT/RX
+=== Design Unit: work.rx_wrapper
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        13        13         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_rx/DUT/RX
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/rx_wrapper.sv
+------------------------------------IF Branch------------------------------------
+    39                                       738     Count coming in to IF
+    39              1                          2     
+    44              1                        736     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    52                                       738     Count coming in to IF
+    52              1                          2     
+    54              1                        736     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    55                                       736     Count coming in to IF
+    55              1                        124     
+                                             612     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    62                                      1226     Count coming in to CASE
+    63              1                        735     
+    80              1                        247     
+    86              1                        242     
+    92              1                          2     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    64                                       735     Count coming in to IF
+    64              1                        246     
+    68              1                        125     
+    72              1                        364     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      1         1         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_rx/DUT/RX --
+
+  File ../RTL/rx_wrapper.sv
+----------------Focused Expression View-----------------
+Line       36 Item    1  (rx_link_in == 32446)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       3         3         0   100.00%
+    FSM Transitions                  4         4         0   100.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /tb_rx/DUT/RX --
+
+FSM_ID: cs
+    Current State Object : cs
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  63             MONITOR                   0
+  86            ERR_SKIP                   2
+  80             PAYLOAD                   1
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                 MONITOR                 493          
+                ERR_SKIP                 121          
+                 PAYLOAD                 124          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  73                   0                 121          MONITOR -> ERR_SKIP           
+  69                   1                 124          MONITOR -> PAYLOAD            
+  87                   2                 121          ERR_SKIP -> MONITOR           
+  81                   3                 124          PAYLOAD -> MONITOR            
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   3         3         0   100.00%
+        FSM Transitions              4         4         0   100.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      35        35         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_rx/DUT/RX --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/rx_wrapper.sv
+    35              1                        735     
+    36              1                        735     
+    38              1                        738     
+    40              1                          2     
+    41              1                          2     
+    42              1                          2     
+    45              1                        736     
+    46              1                        736     
+    47              1                        736     
+    51              1                        738     
+    53              1                          2     
+    56              1                        124     
+    61              1                       1226     
+    65              1                        246     
+    66              1                        246     
+    67              1                        246     
+    69              1                        125     
+    70              1                        125     
+    71              1                        125     
+    73              1                        364     
+    74              1                        364     
+    75              1                        364     
+    78              1                        735     
+    81              1                        247     
+    82              1                        247     
+    83              1                        247     
+    84              1                        247     
+    87              1                        242     
+    88              1                        242     
+    89              1                        242     
+    90              1                        242     
+    93              1                          2     
+    94              1                          2     
+    95              1                          2     
+    96              1                          2     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         48        46         2    95.83%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_rx/DUT/RX --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                         hdr_match           0           0        0.00 
+
+Total Node Count     =         24 
+Toggled Node Count   =         23 
+Untoggled Node Count =          1 
+
+Toggle Coverage      =      95.83% (46 of 48 bins)
+
+
+Total Coverage By Instance (filtered view): 99.42%
+
