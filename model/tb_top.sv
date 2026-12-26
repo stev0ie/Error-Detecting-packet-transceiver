@@ -147,6 +147,8 @@ initial begin
     start_test("tc_backtoback");
     tc_backtoback();
     end_test();
+    
+    reset_dut();
 
     start_test("tc_random_errors");
     tc_random_errors();

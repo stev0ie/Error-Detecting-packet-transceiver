@@ -5,6 +5,7 @@
 //   tb_rx            : return n_errors;
 //   tb_tx / tb_top   : return n_errors + GM.n_errors;
 // Each testbench drives rx_link_in itself.
+// transceiver_sva.sv must be compiled with every testbench (its counters are used below).
 
 logic clk = 0;
 logic rst_n;
@@ -37,20 +38,27 @@ string test_name;
 int    n_errors = 0;
 int    errors_at_start;
 
+// testbench errors + assertion failures (from transceiver_sva.sv, bound into the DUT)
+function automatic int all_errors();
+    return total_errors() + DUT.TX.u_tx_sva.n_fail + DUT.RX.u_rx_sva.n_fail;
+endfunction
+
 task automatic start_test(input string name);
     test_name       = name;
-    errors_at_start = total_errors();
+    errors_at_start = all_errors();
     $display("[%0t] ---- %s start", $time, name);
 endtask
 
 task automatic end_test();
-    int errs = total_errors() - errors_at_start;
+    int errs = all_errors() - errors_at_start;
     $display("[%0t] ---- %s %s (%0d errors)", $time, test_name,
              (errs == 0) ? "PASSED" : "FAILED", errs);
 endtask
 
 task automatic final_report();
-    $display("RESULT: %0d errors -> %s", total_errors(), (total_errors() == 0) ? "PASS" : "FAIL");
+    $display("RESULT: %0d errors (%0d from assertions) -> %s", all_errors(),
+             DUT.TX.u_tx_sva.n_fail + DUT.RX.u_rx_sva.n_fail,
+             (all_errors() == 0) ? "PASS" : "FAIL");
 endtask
 
 // ---------------- RX checks ----------------
