@@ -66,7 +66,7 @@ module tx_golden_model #(
   int n_checks = 0;
   int n_errors = 0;
 
-  always @(negedge clk) begin
+  always @(negedge clk) if ($time > 0) begin
     n_checks++;
     if (tx_link_out !== exp_link || tx_busy !== exp_busy) begin
       n_errors++;

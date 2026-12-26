@@ -1,33 +1,10 @@
 module tb_tx;
-logic clk = 0;
-logic rst_n;
-logic tx_start, tx_busy;
-logic [10:0] tx_data;
-logic [14:0] tx_link_out;
-logic [14:0] rx_link_in;
-logic [10:0] rx_data;
-logic rx_valid, rx_error;
+`include "tb_common.svh"
 
 logic [14:0] exp_link;   // golden model's expected tx_link_out (handy in waveforms)
 logic        exp_busy;   // golden model's expected tx_busy
 
-localparam IDLE = 15'h0000;
-
 assign rx_link_in = IDLE;
-always #5 clk = ~clk;
-
-transceiver_top DUT (
-  .clk(clk),
-  .rst_n(rst_n),
-  .tx_data(tx_data),
-  .tx_start(tx_start),
-  .tx_busy(tx_busy),
-  .tx_link_out(tx_link_out),
-  .rx_link_in(rx_link_in),
-  .rx_valid(rx_valid),
-  .rx_error(rx_error),
-  .rx_data(rx_data)
-);
 
 // Golden model: tracks TX timing, takes codewords from MATLAB (codewords.hex)
 // and checks tx_link_out / tx_busy on every negedge. Tests below only drive inputs.
@@ -42,21 +19,9 @@ tx_golden_model #(.CW_FILE("codewords.hex")) GM (
   .exp_busy(exp_busy)
 );
 
-// ---------------- per-test bookkeeping ----------------
-string test_name;
-int    errors_at_start;
-
-task automatic start_test(input string name);
-    test_name       = name;
-    errors_at_start = GM.n_errors;
-    $display("[%0t] ---- %s start", $time, name);
-endtask
-
-task automatic end_test();
-    int errs = GM.n_errors - errors_at_start;
-    $display("[%0t] ---- %s %s (%0d errors)", $time, test_name,
-             (errs == 0) ? "PASSED" : "FAILED", errs);
-endtask
+function automatic int total_errors();
+    return n_errors + GM.n_errors;
+endfunction
 
 // ---------------- driver tasks (call at a negedge) ----------------
 
@@ -74,18 +39,14 @@ endtask
 // TEST CASES
 //t-001
 task automatic tc_reset();
-    rst_n    = 0;
-    tx_start = 0;
-    repeat (2) @(negedge clk);
-    rst_n = 1;
-    @(negedge clk);
+    reset_dut();
 endtask
 
 
 // this is what proves the reset is asynchronous (outputs clear before any posedge).
 task automatic check_reset_now(input string where);
     if (tx_link_out !== 15'h0000 || tx_busy !== 1'b0) begin
-        GM.n_errors++;
+        n_errors++;
         $display("  RESET ERROR %0t (%s): link %h busy %b, expected 0000/0 right after rst_n fell",
                  $time, where, tx_link_out, tx_busy);
     end
@@ -169,7 +130,7 @@ initial begin
     tc_tx_change_data();
     end_test();
 
-    GM.report();
+    final_report();
     $stop;
 end
 
