@@ -12,7 +12,6 @@ module tx_wrapper (
   parameter HDR = 2'b01;
   parameter PAYLOAD = 2'b10;
   
-  logic[10:0] dil_gen;
   logic[3:0] pol_gen;
   
   logic[10:0] dl;
@@ -23,10 +22,8 @@ module tx_wrapper (
   
   logic[10:0] data_reg;
   
-  assign tx_link_out = {dl, pl};
-  
   tx_parity_gen TX_PARITY_GEN(
-    .di(dil_gen),
+    .di(data_reg),
     .po(pol_gen)
   );
   
@@ -39,17 +36,6 @@ module tx_wrapper (
     end
   end
   
-  always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-      data_reg <= 11'h000;
-    end
-    else begin
-      if (ns == HDR) begin
-        data_reg <= tx_data;
-      end
-    end
-  end
-  
   always_comb begin
     case (cs)
       IDLE: ns = tx_start ? HDR : IDLE;
@@ -59,32 +45,29 @@ module tx_wrapper (
     endcase
   end
   
-  always_comb begin
-    case (cs)
-      IDLE: begin
-        dl = 11'h000;
-        dil_gen = 11'h7EB;
-        pl = 4'h0;
-        tx_busy = 1'b0;
-      end
+  always_ff @(posedge clk or negedge rst_n) begin
+  if (!rst_n) begin
+    cs          <= IDLE;
+    data_reg    <= 11'h000;
+    tx_link_out <= 15'h0000;
+    tx_busy     <= 1'b0;
+  end else begin
+    cs <= ns;
+    case (ns)
       HDR: begin
-        dl = 11'h7EB;
-        dil_gen = 11'h7EB;
-        pl = pol_gen;
-        tx_busy = 1'b1;
+        data_reg    <= tx_data;           // Zero comb logic on tx_data input
+        tx_link_out <= HDR_CODEWORD;      // Constant header + parity
+        tx_busy     <= 1'b1;
       end
       PAYLOAD: begin
-        dl = data_reg;
-        dil_gen = data_reg;
-        pl = pol_gen;
-        tx_busy = 1'b1;
+        tx_link_out <= {data_reg, pol_gen}; // Full internal cycle for XOR tree
+        tx_busy     <= 1'b1;
       end
       default: begin
-        dl = 11'h000;
-        dil_gen = 11'h7EB;
-        pl = 4'h0;
-        tx_busy = 1'b0;
+        tx_link_out <= 15'h0000;
+        tx_busy     <= 1'b0;
       end
     endcase
   end
+end
 endmodule
