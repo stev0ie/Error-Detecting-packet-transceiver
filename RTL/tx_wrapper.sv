@@ -11,6 +11,7 @@ module tx_wrapper (
   parameter IDLE = 2'b00;
   parameter HDR = 2'b01;
   parameter PAYLOAD = 2'b10;
+  parameter HDR_CODEWORD = 15'h7EBE;
   
   logic[3:0] pol_gen;
   
