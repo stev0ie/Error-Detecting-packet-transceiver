@@ -11,7 +11,8 @@ module tx_wrapper (
   parameter IDLE = 2'b00;
   parameter HDR = 2'b01;
   parameter PAYLOAD = 2'b10;
-  parameter HDR_CODEWORD = 15'h7EBE;
+
+  parameter [14:0] HDR_CODEWORD = 15'h7EBE;  
   
   logic[3:0] pol_gen;
   
@@ -47,13 +48,11 @@ module tx_wrapper (
   end
   
   always_ff @(posedge clk or negedge rst_n) begin
-  if (!rst_n) begin
-    cs          <= IDLE;
+  if (!rst_n) begin;
     data_reg    <= 11'h000;
     tx_link_out <= 15'h0000;
     tx_busy     <= 1'b0;
   end else begin
-    cs <= ns;
     case (ns)
       HDR: begin
         data_reg    <= tx_data;           // Zero comb logic on tx_data input
